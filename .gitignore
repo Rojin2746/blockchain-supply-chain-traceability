@@ -1,0 +1,59 @@
+
+# Node.js
+node_modules/
+dist/
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+
+# Hardhat
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Uploads and temporary files
+uploads/qr_codes/*
+!uploads/qr_codes/.gitkeep
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+# Local recovery and backup data
+organic_tea_before_recovery.json
+# Local project inventory and editor cache
+file_list.txt
+.kilo/
+.pytest_cache/
+# Hardhat local cache
+blockchain/.cache/

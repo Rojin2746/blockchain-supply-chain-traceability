@@ -1,0 +1,512 @@
+[
+    {
+        "inputs":  [
+
+                   ],
+        "stateMutability":  "nonpayable",
+        "type":  "constructor"
+    },
+    {
+        "anonymous":  false,
+        "inputs":  [
+                       {
+                           "indexed":  true,
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  true,
+                           "internalType":  "address",
+                           "name":  "previousOwner",
+                           "type":  "address"
+                       },
+                       {
+                           "indexed":  true,
+                           "internalType":  "address",
+                           "name":  "newOwner",
+                           "type":  "address"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "string",
+                           "name":  "newOwnerRole",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "string",
+                           "name":  "location",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "uint256",
+                           "name":  "timestamp",
+                           "type":  "uint256"
+                       }
+                   ],
+        "name":  "OwnershipTransferred",
+        "type":  "event"
+    },
+    {
+        "anonymous":  false,
+        "inputs":  [
+                       {
+                           "indexed":  true,
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "string",
+                           "name":  "productName",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  true,
+                           "internalType":  "address",
+                           "name":  "manufacturer",
+                           "type":  "address"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "string",
+                           "name":  "metadataHash",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "uint256",
+                           "name":  "timestamp",
+                           "type":  "uint256"
+                       }
+                   ],
+        "name":  "ProductRegistered",
+        "type":  "event"
+    },
+    {
+        "anonymous":  false,
+        "inputs":  [
+                       {
+                           "indexed":  true,
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "enum SupplyChain.ProductStatus",
+                           "name":  "status",
+                           "type":  "uint8"
+                       },
+                       {
+                           "indexed":  true,
+                           "internalType":  "address",
+                           "name":  "updatedBy",
+                           "type":  "address"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "uint256",
+                           "name":  "timestamp",
+                           "type":  "uint256"
+                       }
+                   ],
+        "name":  "ProductStatusUpdated",
+        "type":  "event"
+    },
+    {
+        "anonymous":  false,
+        "inputs":  [
+                       {
+                           "indexed":  true,
+                           "internalType":  "address",
+                           "name":  "user",
+                           "type":  "address"
+                       },
+                       {
+                           "indexed":  false,
+                           "internalType":  "enum SupplyChain.Role",
+                           "name":  "role",
+                           "type":  "uint8"
+                       }
+                   ],
+        "name":  "RoleAssigned",
+        "type":  "event"
+    },
+    {
+        "inputs":  [
+
+                   ],
+        "name":  "admin",
+        "outputs":  [
+                        {
+                            "internalType":  "address",
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "address",
+                           "name":  "user",
+                           "type":  "address"
+                       },
+                       {
+                           "internalType":  "enum SupplyChain.Role",
+                           "name":  "role",
+                           "type":  "uint8"
+                       }
+                   ],
+        "name":  "assignRole",
+        "outputs":  [
+
+                    ],
+        "stateMutability":  "nonpayable",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "address[]",
+                           "name":  "users",
+                           "type":  "address[]"
+                       },
+                       {
+                           "internalType":  "enum SupplyChain.Role[]",
+                           "name":  "roles",
+                           "type":  "uint8[]"
+                       }
+                   ],
+        "name":  "batchAssignRoles",
+        "outputs":  [
+
+                    ],
+        "stateMutability":  "nonpayable",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+
+                   ],
+        "name":  "getAllProductIds",
+        "outputs":  [
+                        {
+                            "internalType":  "string[]",
+                            "name":  "",
+                            "type":  "string[]"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       }
+                   ],
+        "name":  "getProduct",
+        "outputs":  [
+                        {
+                            "internalType":  "string",
+                            "name":  "id",
+                            "type":  "string"
+                        },
+                        {
+                            "internalType":  "string",
+                            "name":  "name",
+                            "type":  "string"
+                        },
+                        {
+                            "internalType":  "string",
+                            "name":  "category",
+                            "type":  "string"
+                        },
+                        {
+                            "internalType":  "string",
+                            "name":  "batchNumber",
+                            "type":  "string"
+                        },
+                        {
+                            "internalType":  "address",
+                            "name":  "manufacturer",
+                            "type":  "address"
+                        },
+                        {
+                            "internalType":  "address",
+                            "name":  "currentOwner",
+                            "type":  "address"
+                        },
+                        {
+                            "internalType":  "uint256",
+                            "name":  "manufacturingDate",
+                            "type":  "uint256"
+                        },
+                        {
+                            "internalType":  "uint256",
+                            "name":  "expiryDate",
+                            "type":  "uint256"
+                        },
+                        {
+                            "internalType":  "string",
+                            "name":  "metadataHash",
+                            "type":  "string"
+                        },
+                        {
+                            "internalType":  "enum SupplyChain.ProductStatus",
+                            "name":  "status",
+                            "type":  "uint8"
+                        },
+                        {
+                            "internalType":  "uint256",
+                            "name":  "registrationTime",
+                            "type":  "uint256"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+
+                   ],
+        "name":  "getProductCount",
+        "outputs":  [
+                        {
+                            "internalType":  "uint256",
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       }
+                   ],
+        "name":  "getProductHistory",
+        "outputs":  [
+                        {
+                            "components":  [
+                                               {
+                                                   "internalType":  "address",
+                                                   "name":  "owner",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "internalType":  "string",
+                                                   "name":  "role",
+                                                   "type":  "string"
+                                               },
+                                               {
+                                                   "internalType":  "uint256",
+                                                   "name":  "timestamp",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "internalType":  "string",
+                                                   "name":  "location",
+                                                   "type":  "string"
+                                               },
+                                               {
+                                                   "internalType":  "string",
+                                                   "name":  "notes",
+                                                   "type":  "string"
+                                               }
+                                           ],
+                            "internalType":  "struct SupplyChain.OwnershipRecord[]",
+                            "name":  "",
+                            "type":  "tuple[]"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "productName",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "category",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "batchNumber",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "uint256",
+                           "name":  "manufacturingDate",
+                           "type":  "uint256"
+                       },
+                       {
+                           "internalType":  "uint256",
+                           "name":  "expiryDate",
+                           "type":  "uint256"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "metadataHash",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "location",
+                           "type":  "string"
+                       }
+                   ],
+        "name":  "registerProduct",
+        "outputs":  [
+
+                    ],
+        "stateMutability":  "nonpayable",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "address",
+                           "name":  "newOwner",
+                           "type":  "address"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "newOwnerRole",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "location",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "notes",
+                           "type":  "string"
+                       }
+                   ],
+        "name":  "transferProduct",
+        "outputs":  [
+
+                    ],
+        "stateMutability":  "nonpayable",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "enum SupplyChain.ProductStatus",
+                           "name":  "newStatus",
+                           "type":  "uint8"
+                       }
+                   ],
+        "name":  "updateProductStatus",
+        "outputs":  [
+
+                    ],
+        "stateMutability":  "nonpayable",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "address",
+                           "name":  "",
+                           "type":  "address"
+                       }
+                   ],
+        "name":  "userRoles",
+        "outputs":  [
+                        {
+                            "internalType":  "enum SupplyChain.Role",
+                            "name":  "",
+                            "type":  "uint8"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    },
+    {
+        "inputs":  [
+                       {
+                           "internalType":  "string",
+                           "name":  "productId",
+                           "type":  "string"
+                       },
+                       {
+                           "internalType":  "string",
+                           "name":  "clientMetadataHash",
+                           "type":  "string"
+                       }
+                   ],
+        "name":  "verifyProduct",
+        "outputs":  [
+                        {
+                            "internalType":  "bool",
+                            "name":  "exists",
+                            "type":  "bool"
+                        },
+                        {
+                            "internalType":  "bool",
+                            "name":  "isValid",
+                            "type":  "bool"
+                        },
+                        {
+                            "internalType":  "address",
+                            "name":  "manufacturer",
+                            "type":  "address"
+                        },
+                        {
+                            "internalType":  "address",
+                            "name":  "currentOwner",
+                            "type":  "address"
+                        },
+                        {
+                            "internalType":  "enum SupplyChain.ProductStatus",
+                            "name":  "status",
+                            "type":  "uint8"
+                        },
+                        {
+                            "internalType":  "uint256",
+                            "name":  "historyCount",
+                            "type":  "uint256"
+                        }
+                    ],
+        "stateMutability":  "view",
+        "type":  "function"
+    }
+]
